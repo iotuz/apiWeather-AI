@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protected Assistant</title>
+    <style>
+        :root {
+            --bg: #f6f4ef;
+            --card: #fff;
+            --ink: #1f2937;
+            --muted: #6b7280;
+            --primary: #0f766e;
+            --primary-2: #155e75;
+            --line: #d1d5db;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+            color: var(--ink);
+            min-height: 100vh;
+            background:
+                radial-gradient(80rem 35rem at 110% -10%, #d4efe9, transparent),
+                radial-gradient(55rem 20rem at -10% 110%, #d6eaf3, transparent),
+                var(--bg);
+            padding: 1rem;
+        }
+
+        .container {
+            width: min(900px, 100%);
+            margin: 1.5rem auto;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+        }
+
+        .head {
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #f7f1e8, #eef5f2);
+            border-bottom: 1px solid var(--line);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .logout {
+            border: 1px solid #8a9ca6;
+            background: #fff;
+            color: #253745;
+            border-radius: 8px;
+            padding: 0.45rem 0.7rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 1.2rem;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        label {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            border: 1px solid #a8b1bb;
+            border-radius: 10px;
+            padding: 0.7rem;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .ask {
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: #fff;
+            padding: 0.7rem 1rem;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .panel {
+            margin-top: 0.5rem;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 0.85rem;
+            background: #fbfcfe;
+        }
+
+        .panel h2 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .muted {
+            color: var(--muted);
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="head">
+        <h1>Protected Assistant Workspace</h1>
+        <button id="logoutBtn" class="logout" type="button">Logout</button>
+    </div>
+
+    <div class="content">
+        <label for="city">City (third-party API input)</label>
+        <input id="city" value="Copenhagen" />
+
+        <label for="question">Question to AI</label>
+        <textarea id="question" placeholder="Example: Should I go for a long bike ride today?"></textarea>
+
+        <button id="askBtn" class="ask" type="button">Ask Assistant</button>
+
+        <div class="panel">
+            <h2>Weather Summary (from Open-Meteo)</h2>
+            <div id="weather" class="muted">No data yet.</div>
+        </div>
+
+        <div class="panel">
+            <h2>AI Answer</h2>
+            <div id="answer" class="muted">No response yet.</div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

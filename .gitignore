@@ -1,0 +1,5 @@
+# Local bundled JDK (too large for GitHub)
+src/main/java/dk/case2/aiapiapp/dto/oracleJdk-26/
+
+# Maven build output
+target/

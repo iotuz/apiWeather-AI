@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case 2 Login</title>
+    <style>
+        :root {
+            --bg-1: #f2efe7;
+            --bg-2: #e1d5c9;
+            --ink: #1d1b18;
+            --accent: #0f766e;
+            --accent-2: #164e63;
+            --card: #fffaf2;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+            color: var(--ink);
+            background: radial-gradient(circle at top right, var(--bg-2), transparent 45%),
+                        linear-gradient(140deg, var(--bg-1), #f7f3ee);
+            display: grid;
+            place-items: center;
+            padding: 1rem;
+        }
+
+        .card {
+            width: min(420px, 100%);
+            background: var(--card);
+            border: 1px solid #d9c9b6;
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 45px rgba(22, 35, 48, 0.14);
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 0.25rem;
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-top: 0;
+            color: #4d4b46;
+        }
+
+        label {
+            display: block;
+            margin-top: 0.75rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.7rem 0.8rem;
+            margin-top: 0.35rem;
+            border: 1px solid #baa78f;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #fff;
+        }
+
+        button {
+            margin-top: 1rem;
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .hint {
+            margin-top: 1rem;
+            background: #f6eee4;
+            border: 1px dashed #cab295;
+            border-radius: 10px;
+            padding: 0.7rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Log In</h1>
+    <p>Case 2 - Spring Security demo</p>
+
+    <form method="post" action="/login">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="hint">
+        Demo users: <strong>user/password</strong> or <strong>admin/password</strong>
+    </div>
+</div>
+</body>
+</html>

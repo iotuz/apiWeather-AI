@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-AiApiAppApplication<ai-api-app>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "dk.case2.aiapiapp.AiApiAppApplication",
+            "projectName": "ai-api-app",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

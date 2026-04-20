@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: ai-api-app
+
+server:
+  port: 8080
+
+ai:
+  base-url: ${AI_BASE_URL:https://api.openai.com/v1}
+  model: ${AI_MODEL:gpt-4o-mini}
+  api-key: ${AI_API_KEY:}
